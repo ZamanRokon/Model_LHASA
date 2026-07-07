@@ -4,9 +4,6 @@ ECMWF_HRES/
 input_data/
 output_data/
 
-# ── Static data (too large / sensitive) ───────────────────────────────────────
-static_data/
-
 # ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
