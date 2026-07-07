@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>LHASA Technical Manual</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap');
+
+    .filetree {
+      font-family: "Fira Code", "Consolas", "Courier New", monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre;
+      background: #0d1117;
+      padding: 20px;
+      border-radius: 10px;
+      color: #e6edf3;
+    }
+
+.codeblock {
+  position: relative;
+  background: #0d1117;
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 10px;
+}
+
+.codeblock pre {
+  margin: 0;
+  font-family: "Fira Code","Consolas","Courier New",monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre;
+  color: #e6edf3;
+}
+
+.lang {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 12px;
+  color: #8b949e;
+}
+  :root {
+    --bg:       #0d1117;
+    --bg2:      #161b22;
+    --bg3:      #21262d;
+    --border:   #30363d;
+    --text:     #e6edf3;
+    --muted:    #8b949e;
+    --accent:   #58a6ff;
+    --accent2:  #3fb950;
+    --warn:     #d29922;
+    --danger:   #f85149;
+    --purple:   #bc8cff;
+    --cyan:     #79c0ff;
+    --mono:     'IBM Plex Mono', monospace;
+    --sans:     'IBM Plex Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.7;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── Sidebar ── */
+  nav {
+    width: 260px;
+    min-width: 260px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+
+  .nav-logo {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .nav-logo .product { font-size: 11px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+  .nav-logo .title   { font-size: 17px; font-weight: 700; color: var(--text); margin-top: 2px; }
+  .nav-logo .version { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-top: 3px; }
+
+  .nav-section { padding: 6px 20px 2px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-top: 10px; }
+
+  nav a {
+    display: block;
+    padding: 5px 20px 5px 20px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    border-left: 2px solid transparent;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  nav a:hover  { color: var(--text); background: var(--bg3); }
+  nav a.active { color: var(--accent); border-left-color: var(--accent); background: rgba(88,166,255,.06); }
+  nav a.sub    { padding-left: 32px; font-size: 12px; }
+
+  /* ── Main ── */
+  main {
+    flex: 1;
+    max-width: 900px;
+    padding: 48px 56px;
+    overflow-x: hidden;
+  }
+
+  /* ── Sections ── */
+  section { margin-bottom: 64px; }
+
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  h1 { font-size: 28px; font-weight: 700; line-height: 1.2; margin-bottom: 12px; }
+  h2 { font-size: 20px; font-weight: 700; margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 15px; font-weight: 600; margin: 28px 0 10px; color: var(--cyan); }
+  h4 { font-size: 13px; font-weight: 600; margin: 18px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+
+  p  { margin-bottom: 12px; color: #cdd9e5; }
+
+  a  { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── Code ── */
+  code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--purple);
+  }
+
+  pre {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 14px 0 20px;
+    position: relative;
+  }
+  pre .lang {
+    position: absolute;
+    top: 10px; right: 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+  pre code {
+    display: block;
+    padding: 18px 20px;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 12.5px;
+    line-height: 1.65;
+    white-space: pre;
+  }
+
+  /* syntax colour helpers */
+  .kw  { color: #ff7b72; }
+  .cm  { color: #6e7681; font-style: italic; }
+  .st  { color: #a5d6ff; }
+  .fn  { color: #d2a8ff; }
+  .nm  { color: #79c0ff; }
+  .op  { color: var(--muted); }
+
+  /* ── Tables ── */
+  .tbl-wrap { overflow-x: auto; margin: 14px 0 20px; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--bg3); padding: 10px 14px; text-align: left; font-weight: 600; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: #cdd9e5; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,.02); }
+
+  /* ── Callout boxes ── */
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    border-left: 3px solid;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .callout.info  { background: rgba(88,166,255,.08); border-color: var(--accent); }
+  .callout.warn  { background: rgba(210,153,34,.08); border-color: var(--warn); }
+  .callout.tip   { background: rgba(63,185,80,.08);  border-color: var(--accent2); }
+  .callout.danger{ background: rgba(248,81,73,.08);  border-color: var(--danger); }
+
+  /* ── Pipeline diagram ── */
+  .pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 20px 0;
+  }
+  .pipe-step {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .pipe-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40px;
+    flex-shrink: 0;
+  }
+  .pipe-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg2);
+    flex-shrink: 0;
+    margin-top: 16px;
+    z-index: 1;
+  }
+  .pipe-dot.green  { background: var(--accent2); }
+  .pipe-dot.purple { background: var(--purple); }
+  .pipe-dot.yellow { background: var(--warn); }
+  .pipe-dot.red    { background: var(--danger); }
+  .pipe-line {
+    width: 2px;
+    background: var(--border);
+    flex: 1;
+  }
+  .pipe-body {
+    flex: 1;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 8px 0 8px 12px;
+  }
+  .pipe-body .step-label { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 3px; }
+  .pipe-body .step-title { font-weight: 600; font-size: 14px; color: var(--text); }
+  .pipe-body .step-desc  { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .pipe-body .step-files { font-family: var(--mono); font-size: 11px; color: var(--accent); margin-top: 6px; }
+
+  /* ── File tree ── */
+  .filetree {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.9;
+    margin: 14px 0 20px;
+  }
+  .ft-dir  { color: var(--cyan); }
+  .ft-py   { color: var(--accent2); }
+  .ft-sh   { color: var(--warn); }
+  .ft-md   { color: var(--purple); }
+  .ft-nc   { color: #ff9e64; }
+  .ft-cm   { color: var(--muted); font-style: italic; }
+
+  /* ── Variable badges ── */
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin: 2px 3px 2px 0;
+    border: 1px solid;
+  }
+  .badge.blue   { color: var(--accent);  border-color: rgba(88,166,255,.4);  background: rgba(88,166,255,.08); }
+  .badge.green  { color: var(--accent2); border-color: rgba(63,185,80,.4);   background: rgba(63,185,80,.08); }
+  .badge.yellow { color: var(--warn);    border-color: rgba(210,153,34,.4);  background: rgba(210,153,34,.08); }
+  .badge.red    { color: var(--danger);  border-color: rgba(248,81,73,.4);   background: rgba(248,81,73,.08); }
+  .badge.purple { color: var(--purple);  border-color: rgba(188,140,255,.4); background: rgba(188,140,255,.08); }
+
+  /* ── Weight table highlight ── */
+  .w-bar { display: inline-block; height: 10px; background: var(--accent); border-radius: 2px; vertical-align: middle; margin-right: 8px; }
+
+  /* ── TOC jump line ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════ SIDEBAR ════════════════════════ -->
+<nav id="sidebar">
+  <div class="nav-logo">
+    <div class="product">Technical Manual</div>
+    <div class="title">LHASA</div>
+    <div class="version">v1.0 · 2025</div>
+  </div>
+
+  <div class="nav-section">Overview</div>
+  <a href="#intro">Introduction</a>
+  <a href="#architecture">System Architecture</a>
+  <a href="#folder">Folder Structure</a>
+
+  <div class="nav-section">Data Sources</div>
+  <a href="#mswep">MSWEP NRT</a>
+  <a href="#hres">ECMWF HRES</a>
+  <a href="#static">Static Layers</a>
+
+  <div class="nav-section">Pipeline</div>
+  <a href="#pipeline">Full Pipeline</a>
+  <a href="#ls_precip">ls_precip.sh</a>
+  <a href="#lhasa_py">lhasa.py</a>
+  <a href="#ari">ARI Algorithm</a>
+  <a href="#hazard">Hazard Classification</a>
+
+  <div class="nav-section">Scripts Reference</div>
+  <a href="#ref_get_mswep">get_MSWEP.py</a>
+  <a href="#ref_get_hres">get_HRES.py</a>
+  <a href="#ref_ls_precip">ls_precip.sh</a>
+  <a href="#ref_lhasa">lhasa.py</a>
+
+  <div class="nav-section">Setup</div>
+  <a href="#setup_env">Environment</a>
+  <a href="#setup_rclone">rclone</a>
+  <a href="#setup_static">Static Files</a>
+
+  <div class="nav-section">Running</div>
+  <a href="#run">Running the Model</a>
+  <a href="#output">Output Files</a>
+
+  <div class="nav-section">Reference</div>
+  <a href="#troubleshoot">Troubleshooting</a>
+  <a href="#deps">Dependencies</a>
+</nav>
+
+<!-- ════════════════════════ MAIN ════════════════════════ -->
+<main>
+
+<!-- ── INTRO ── -->
+<section id="intro">
+  <div class="section-tag">01 · Introduction</div>
+  <h1>LHASA Technical Manual</h1>
+  <p>
+    LHASA (Landslide Hazard Assessment System) is an operational near-real-time
+    pipeline that combines observed precipitation from MSWEP and short-range
+    forecast precipitation from ECMWF HRES to produce daily landslide hazard
+    grids over South and Southeast Asia at 0.1° resolution.
+  </p>
+  <p>
+    The system ingests up to 10 days of observed rainfall and 15 days of
+    forecast rainfall, merges them on a common grid, computes a 7-day
+    weighted Antecedent Rainfall Index (ARI), and classifies each grid cell
+    into three hazard categories using a static susceptibility map.
+  </p>
+
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Property</th><th>Value</th></tr>
+      <tr><td>Spatial domain</td><td>65°E – 110°E, 5°N – 40°N</td></tr>
+      <tr><td>Spatial resolution</td><td>0.1° (~11 km) — from susceptibility grid</td></tr>
+      <tr><td>Temporal coverage</td><td>10-day observed + 15-day forecast</td></tr>
+      <tr><td>Forecast lead times</td><td>Day 1, 2, 3, 5</td></tr>
+      <tr><td>Output format</td><td>NetCDF4, EPSG:4326</td></tr>
+      <tr><td>Output variables</td><td>ARI, HeavyRain, ModerateHazard, HighHazard</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ── ARCHITECTURE ── -->
+<section id="architecture">
+  <div class="section-tag">02 · Architecture</div>
+  <h2>System Architecture</h2>
+  <p>The pipeline runs as a single command and orchestrates four stages:</p>
+
+  <div class="pipeline">
+
+    <div class="pipe-step">
+      <div class="pipe-left"><div class="pipe-dot blue"></div><div class="pipe-line"></div></div>
+      <div class="pipe-body">
+        <div class="step-label">Stage 1</div>
+        <div class="step-title">Data Acquisition</div>
+        <div class="step-desc">Download MSWEP NRT from Google Drive via rclone. Download ECMWF HRES from ECMWF Open Data via HTTPS range requests. Both run only if output files are missing.</div>
+        <div class="step-files">get_MSWEP.py · get_HRES.py</div>
+      </div>
+    </div>
+
+    <div class="pipe-step">
+      <div class="pipe-left"><div class="pipe-dot green"></div><div class="pipe-line"></div></div>
+      <div class="pipe-body">
+        <div class="step-label">Stage 2</div>
+        <div class="step-title">Precip Merge</div>
+        <div class="step-desc">Fix HRES coordinate attributes → align time axes → regrid HRES to MSWEP grid (bilinear) → merge and sort both datasets into one NetCDF.</div>
+        <div class="step-files">ls_precip.sh · CDO · NCO</div>
+      </div>
+    </div>
+
+    <div class="pipe-step">
+      <div class="pipe-left"><div class="pipe-dot purple"></div><div class="pipe-line"></div></div>
+      <div class="pipe-body">
+        <div class="step-label">Stage 3</div>
+        <div class="step-title">ARI Computation</div>
+        <div class="step-desc">Select 7-day window ending on target date. Apply exponentially decaying weights. Clip result to hillslope mask. Interpolate to susceptibility grid.</div>
+        <div class="step-files">lhasa.py · xarray · rioxarray</div>
+      </div>
+    </div>
+
+    <div class="pipe-step">
+      <div class="pipe-left"><div class="pipe-dot yellow"></div><div class="pipe-line"></div></div>
+      <div class="pipe-body">
+        <div class="step-label">Stage 4</div>
+        <div class="step-title">Hazard Classification</div>
+        <div class="step-desc">Compare ARI against historical 95th percentile. Apply susceptibility thresholds to generate moderate and high hazard masks. Write combined NetCDF.</div>
+        <div class="step-files">lhasa.py · dask · xarray</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOLDER ── -->
+<section id="folder">
+  <div class="section-tag">03 · Structure</div>
+  <h2>Folder Structure</h2>
+
+<pre class="filetree"><code>
+Model_LHASA/
+│
+├── lhasa.py              # ★ Main entry point
+├── ls_precip.sh          # Merge MSWEP + HRES → one NetCDF
+├── get_MSWEP.py          # Download MSWEP NRT via rclone
+├── get_HRES.py           # Download ECMWF HRES via HTTPS
+│
+├── static_data/  
+│   ├── hill.json         # ProjectArea mask (GeoJSON, EPSG:4326)
+│   ├── hist_ari.nc       # Historical ARI p95 climatology
+│   └── sus_map.nc        # Susceptibility raster (1–5)
+│
+├── MSWEP_NRT/            # Auto-created by get_MSWEP.py
+│   └── MSWEP_YYYYMMDD.nc
+│
+├── ECMWF_HRES/           # Auto-created by get_HRES.py
+│   └── ECMWF_YYYYMMDD.nc
+│
+├── input_data/           # Auto-created by ls_precip.sh
+│   └── ls_precip_YYYYMMDD.nc
+│
+├── output_data/          # Auto-created by lhasa.py
+│   └── YYYYMMDD/
+│       ├── lhasa_YYYYMMDD.nc       # Day 1
+│       ├── lhasa_YYYYMMDD_D2.nc    # Day 2
+│       ├── lhasa_YYYYMMDD_D3.nc    # Day 3
+│       └── lhasa_YYYYMMDD_D5.nc    # Day 5
+│
+├── docs/
+│   └── SETUP_AND_RUN.md
+│
+├── README.md
+├── LICENSE
+├── environment.yml
+├── requirements.txt
+└── .gitignore
+</code></pre>
+
+<hr class="divider"/>
+
+<!-- ── MSWEP ── -->
+<section id="mswep">
+  <div class="section-tag">04 · Data Sources</div>
+  <h2>MSWEP NRT</h2>
+  <p>
+    Multi-Source Weighted-Ensemble Precipitation Near-Real-Time (MSWEP NRT) is
+    a global daily precipitation product at 0.1° resolution produced by
+    GloFAS/Beck et al. It merges gauge, satellite, and reanalysis data.
+  </p>
+
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Property</th><th>Value</th></tr>
+      <tr><td>Version</td><td>V2.8</td></tr>
+      <tr><td>Resolution</td><td>0.1° × 0.1°</td></tr>
+      <tr><td>Temporal</td><td>Daily</td></tr>
+      <tr><td>Latency</td><td>~1 day behind real time</td></tr>
+      <tr><td>Access</td><td>Shared Google Drive (rclone)</td></tr>
+      <tr><td>Remote path</td><td><code>GoogleDrive:/MSWEP_V280/NRT/Daily</code></td></tr>
+      <tr><td>File naming</td><td><code>YYYYDDD.nc</code> (day-of-year)</td></tr>
+      <tr><td>Clip region</td><td>45°E–110°E, 5°S–40°N</td></tr>
+      <tr><td>Days fetched</td><td>10 days before the reference date</td></tr>
+    </table>
+  </div>
+
+  <h3>Download Mechanism</h3>
+  <p>
+    <code>get_MSWEP.py</code> iterates backwards from the reference date, converts
+    each date to day-of-year (YYYYDDD), downloads via <code>rclone copy</code>,
+    immediately clips each file to the region of interest using CDO
+    <code>sellonlatbox</code>, then merges all clipped files and sorts by timestamp.
+  </p>
+  <pre><div class="lang">bash</div><code><span class="cm"># Equivalent manual command for one day:</span>
+rclone copy --drive-shared-with-me \
+  GoogleDrive:/MSWEP_V280/NRT/Daily/2025173.nc \
+  ./MSWEP_NRT/
+
+cdo -O sellonlatbox,45,110,-5,40 \
+  MSWEP_NRT/2025173.nc MSWEP_NRT/temp_clip_20250622.nc</code></pre>
+</section>
+
+<!-- ── HRES ── -->
+<section id="hres">
+  <h2>ECMWF HRES</h2>
+  <p>
+    The ECMWF Integrated Forecasting System (IFS) High-Resolution (HRES) 0.25°
+    deterministic forecast is available publicly via ECMWF Open Data on Google
+    Cloud Storage. No registration or API key is required.
+  </p>
+
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Property</th><th>Value</th></tr>
+      <tr><td>Resolution</td><td>0.25° × 0.25°</td></tr>
+      <tr><td>Forecast length</td><td>360 hours (15 days)</td></tr>
+      <tr><td>Step interval</td><td>6-hourly accumulated <code>tp</code></td></tr>
+      <tr><td>Model run</td><td>00z (default)</td></tr>
+      <tr><td>Access</td><td>Public HTTPS, no auth</td></tr>
+      <tr><td>Base URL</td><td><code>storage.googleapis.com/ecmwf-open-data</code></td></tr>
+      <tr><td>Retention</td><td>~3–5 most recent forecast dates</td></tr>
+      <tr><td>Variable downloaded</td><td><code>tp</code> only (range requests)</td></tr>
+      <tr><td>Output unit</td><td>mm/day (converted from metres)</td></tr>
+    </table>
+  </div>
+
+  <h3>Download Mechanism</h3>
+  <p>
+    <code>get_HRES.py</code> uses a two-step approach to avoid downloading full
+    GRIB2 files (which can be several GB):
+  </p>
+  <p>
+    <strong>Step 1 — Index fetch:</strong> For each forecast step (0–360 h, every 6 h),
+    download the <code>.index</code> JSON sidecar file which contains byte offsets
+    for each variable within the GRIB2 file.
+  </p>
+  <p>
+    <strong>Step 2 — Range requests:</strong> For each <code>tp</code> record found
+    in the index files, issue an HTTP <code>Range: bytes=START-END</code> request
+    to download only that slice of the GRIB2. This reduces download volume by
+    roughly 50–80×.
+  </p>
+  <pre><div class="lang">bash</div><code><span class="cm"># Index file URL pattern:</span>
+https://storage.googleapis.com/ecmwf-open-data/
+  20250622/00z/ifs/0p25/oper/20250622000000-6h-oper-fc.index
+
+<span class="cm"># GRIB2 URL pattern (range-requested):</span>
+https://storage.googleapis.com/ecmwf-open-data/
+  20250622/00z/ifs/0p25/oper/20250622000000-6h-oper-fc.grib2</code></pre>
+
+  <h3>Daily Accumulation</h3>
+  <p>
+    HRES <code>tp</code> is a running accumulation from the start of the forecast.
+    Daily totals are computed by differencing consecutive midnight values:
+  </p>
+  <pre><div class="lang">python</div><code>daily[t] = accum[t + 24h] - accum[t]   <span class="cm"># for each midnight t</span></code></pre>
+</section>
+
+<!-- ── STATIC ── -->
+<section id="static">
+  <h2>Static Layers</h2>
+  <p>Three static files must be placed in <code>static_data/</code> before running.</p>
+
+  <h3>hill.json — Hillslope Mask</h3>
+  <p>
+    A GeoJSON polygon file defining areas classified as hillslopes. ARI is
+    clipped to this mask before classification — flat areas are excluded from
+    hazard output.
+  </p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Property</th><th>Requirement</th></tr>
+    <tr><td>Format</td><td>GeoJSON</td></tr>
+    <tr><td>CRS</td><td>EPSG:4326</td></tr>
+    <tr><td>Geometry type</td><td>Polygon / MultiPolygon</td></tr>
+  </table></div>
+
+  <h3>hist_ari.nc — Historical ARI Climatology</h3>
+  <p>
+    Pre-computed 95th percentile of the historical ARI distribution for each
+    grid cell. Used as the threshold for the heavy rainfall flag.
+  </p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Property</th><th>Requirement</th></tr>
+    <tr><td>Variable name</td><td><code>p95</code></td></tr>
+    <tr><td>Units</td><td>mm</td></tr>
+    <tr><td>CRS</td><td>EPSG:4326</td></tr>
+    <tr><td>Coordinates</td><td><code>lat</code>, <code>lon</code></td></tr>
+  </table></div>
+
+  <h3>sus_map.nc — Susceptibility Map</h3>
+  <p>
+    Static landslide susceptibility raster. Values range from 1 (low) to 5
+    (very high). Used to threshold moderate (> 2) and high (≥ 4) hazard zones.
+  </p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Property</th><th>Requirement</th></tr>
+    <tr><td>Variable name</td><td><code>sus_map</code></td></tr>
+    <tr><td>Value range</td><td>1 – 5 (integer or float)</td></tr>
+    <tr><td>CRS</td><td>EPSG:4326</td></tr>
+    <tr><td>Coordinates</td><td><code>lat</code>, <code>lon</code></td></tr>
+    <tr><td>Note</td><td>Output grid resolution is determined by this file</td></tr>
+  </table></div>
+</section>
+
+<hr class="divider"/>
+
+<section id="pipeline">
+  <div class="section-tag">05 · Pipeline</div>
+  <h2>Full Pipeline Flow</h2>
+
+  <div class="codeblock">
+    <div class="lang">TEXT</div>
+<pre><code>python lhasa.py 20250622 all
+         │
+         ▼
+┌────────────────────────────────────────┐
+│  run_precip_merge()                 │
+│                                     │
+│  ls_precip_20250622.nc exists?      │
+│     YES → skip                      │
+│     NO  → run ls_precip.sh 20250622 │
+│              │                      │
+│    ┌─────────▼────────────┐           │
+│    │  MSWEP_20250622.nc │           │
+│    │  exists? NO →      │           │
+│    │  python get_MSWEP  │           │
+│    └──────────────────────┘           │
+│    ┌──────────────────────┐           │
+│    │  ECMWF_20250622.nc │           │
+│    │  exists? NO →      │           │
+│    │  python get_HRES   │           │
+│    └──────────────────────┘           │
+│              │                      │
+│    Fix HRES coords (ncatted)        │
+│    Align time axes (cdo settaxis)   │
+│    Regrid HRES→MSWEP (cdo remapbil) │
+│    Merge + sort (cdo mergetime)     │
+│    → input_data/ls_precip_*.nc      │
+└────────────────────────────────────────┘
+         │
+         ▼  (for each day in [1,2,3,5])
+┌──────────────────────────────────────────┐
+│  process_forecast_day()              │
+│                                      │
+│  Load ls_precip_YYYYMMDD.nc          │
+│  Select 7-day window                 │
+│  Apply ARI weights                   │
+│  Clip to hill.json                   │
+│  Interpolate to sus_map grid         │
+│  Compare ARI > hist_ari p95          │
+│  Apply susceptibility thresholds     │
+│  → output_data/YYYYMMDD/lhasa_*.nc   │
+└──────────────────────────────────────────┘
+</code></pre>
+  </div>
+</section>
+
+<!-- ── LS_PRECIP ── -->
+<section id="ls_precip">
+  <h2>ls_precip.sh — Precip Merge Script</h2>
+  <p>
+    This Bash script is the glue between the two data sources. It handles all
+    CDO and NCO operations required to produce a single spatially and
+    temporally consistent precipitation file.
+  </p>
+
+  <h3>Step-by-step</h3>
+
+  <h4>1 — Tool check</h4>
+  <p>Verifies <code>cdo</code>, <code>ncatted</code>, and <code>ncap2</code> are on PATH before any work begins.</p>
+
+  <h4>2 — Smart fetch</h4>
+  <p>Only calls <code>get_MSWEP.py</code> or <code>get_HRES.py</code> if the corresponding output file does not already exist.</p>
+
+  <h4>3 — Time alignment</h4>
+  <p>
+    HRES time axis is set to the same reference as MSWEP's first timestamp,
+    using CDO <code>settaxis</code> and <code>setreftime</code>. This is
+    necessary because HRES uses a forecast-relative time axis while MSWEP
+    uses absolute calendar dates.
+  </p>
+  <pre><div class="lang">bash</div><code>REF_DATE=$(cdo -s showtimestamp mswep.nc | head -1 | xargs | cut -d' ' -f1)
+cdo settaxis,"$REF_DATE",00:00:00,1day hres.nc hres_time.nc
+cdo setreftime,"$REF_DATE",00:00:00 hres_time.nc hres_ref.nc</code></pre>
+
+  <h4>4 — Coordinate fix</h4>
+  <p>
+    ECMWF HRES files from the Open Data API lack <code>units</code> and
+    <code>axis</code> attributes on their <code>lat</code>/<code>lon</code>
+    variables. CDO cannot identify the grid type without these attributes
+    and aborts with <em>"Unsupported generic coordinates"</em>. Fixed with
+    <code>ncatted</code>:
+  </p>
+  <pre><div class="lang">bash</div><code>ncatted -O \
+  -a units,lat,o,c,"degrees_north" \
+  -a units,lon,o,c,"degrees_east" \
+  -a axis,lat,o,c,"Y" \
+  -a axis,lon,o,c,"X" \
+  hres_ref.nc hres_fix.nc</code></pre>
+
+  <h4>5 — Regridding</h4>
+  <p>
+    HRES (0.25°) is regridded to the MSWEP grid (0.1°) using bilinear
+    interpolation. The target grid description is extracted directly from
+    the MSWEP file:
+  </p>
+  <pre><div class="lang">bash</div><code>cdo griddes mswep.nc > grid.txt
+cdo -O remapbil,grid.txt hres_fix.nc hres_rg.nc</code></pre>
+
+  <h4>6 — Merge and sort</h4>
+  <p>Combines both datasets and sorts all timesteps chronologically:</p>
+  <pre><div class="lang">bash</div><code>cdo -O mergetime hres_rg.nc mswep.nc merged.nc
+cdo -O sorttimestamp merged.nc output.nc</code></pre>
+
+  <h4>7 — Metadata cleanup</h4>
+  <p>Removes CDO history attributes that can cause downstream issues:</p>
+  <pre><div class="lang">bash</div><code>ncatted -O -a history,global,d,, \
+  -a history_of_appended_files,global,d,, output.nc output.nc</code></pre>
+</section>
+
+<!-- ── LHASA_PY ── -->
+<section id="lhasa_py">
+  <h2>lhasa.py — Main Processing Script</h2>
+  <p>Orchestrates the full pipeline from a single command. Key functions:</p>
+
+  <div class="tbl-wrap"><table>
+    <tr><th>Function</th><th>Purpose</th></tr>
+    <tr><td><code>run_precip_merge(date)</code></td><td>Calls <code>ls_precip.sh</code> via subprocess; skips if output exists</td></tr>
+    <tr><td><code>process_forecast_day(date, day)</code></td><td>Full ARI + hazard pipeline for one forecast day</td></tr>
+    <tr><td><code>_precip_input(date)</code></td><td>Returns path to merged precip file</td></tr>
+    <tr><td><code>_output_path(date, day)</code></td><td>Returns path for output NetCDF; creates dir if needed</td></tr>
+    <tr><td><code>_banner(text)</code></td><td>Progress display helper</td></tr>
+  </table></div>
+</section>
+
+<!-- ── ARI ── -->
+<section id="ari">
+  <h2>ARI Algorithm</h2>
+  <p>
+    The Antecedent Rainfall Index is a weighted sum of the 7 most recent days
+    of precipitation. More recent days carry higher weight, reflecting the
+    physical process that recent rain has stronger influence on slope saturation
+    and pore-water pressure than older rain.
+  </p>
+
+  <h3>Formula</h3>
+  <pre><div class="lang">text</div><code>ARI = Σ(i=0..6) [ P(t-i) × w(i) ]  /  Σ w(i)
+
+where:
+  P(t-i)  = precipitation on day (target - i days)
+  w(i)    = weight for lag i
+  Σ w(i)  = normalisation factor</code></pre>
+
+  <h3>Weight Table</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Lag (days)</th><th>Weight</th><th>Relative influence</th></tr>
+    <tr><td>0 (today)</td><td>1.0</td><td><span class="w-bar" style="width:120px"></span> 100%</td></tr>
+    <tr><td>1</td><td>0.25</td><td><span class="w-bar" style="width:30px"></span> 25%</td></tr>
+    <tr><td>2</td><td>0.111</td><td><span class="w-bar" style="width:13px"></span> 11%</td></tr>
+    <tr><td>3</td><td>0.0625</td><td><span class="w-bar" style="width:8px"></span> 6%</td></tr>
+    <tr><td>4</td><td>0.04</td><td><span class="w-bar" style="width:5px"></span> 4%</td></tr>
+    <tr><td>5</td><td>0.02778</td><td><span class="w-bar" style="width:3px"></span> 3%</td></tr>
+    <tr><td>6</td><td>0.02041</td><td><span class="w-bar" style="width:2px"></span> 2%</td></tr>
+  </table></div>
+
+  <div class="callout info">
+    <span class="icon">ℹ</span>
+    <div>The weights follow a roughly quartic decay. Day 0 carries 65% of the total normalised weight. This means a single extreme rain event today will strongly dominate the ARI signal even with moderate antecedent conditions.</div>
+  </div>
+
+  <h3>Implementation</h3>
+  <pre><div class="lang">python</div><code>WEIGHTS    = np.array([1.0, 0.25, 0.111, 0.0625, 0.04, 0.02778, 0.02040816])
+WEIGHT_SUM = WEIGHTS.sum()   <span class="cm"># ≈ 1.519</span>
+
+weighted = precip_7days.copy()
+<span class="kw">for</span> i <span class="kw">in</span> range(7):
+    weighted[i] = weighted[i] * WEIGHTS[i]
+
+ari = weighted.sum(dim=<span class="st">'time'</span>) / WEIGHT_SUM</code></pre>
+
+  <h3>Grid alignment</h3>
+  <p>
+    After computing ARI on the merged precip grid, the result is clipped to the
+    hillslope mask and then interpolated (nearest-neighbour) to the susceptibility
+    map grid — which defines the final output resolution.
+  </p>
+</section>
+
+<!-- ── HAZARD ── -->
+<section id="hazard">
+  <h2>Hazard Classification</h2>
+  <p>
+    A three-level decision tree classifies each grid cell based on two inputs:
+    ARI vs the historical threshold, and the static susceptibility value.
+  </p>
+
+  <pre><div class="lang">text</div><code>                     ARI > p95 ?
+                    /           \
+                 YES              NO
+                  │                │
+          HeavyRain = 1        (no hazard)
+                  │
+        susceptibility > 2 ?
+               /        \
+            YES            NO
+             │              │
+     ModerateHazard=1   (no moderate)
+             │
+   susceptibility >= 4 ?
+           /       \
+        YES          NO
+         │            │
+   HighHazard=1   (no high)</code></pre>
+
+  <div class="tbl-wrap"><table>
+    <tr><th>Variable</th><th>Condition</th><th>Positive value</th><th>Negative value</th></tr>
+    <tr>
+      <td><span class="badge blue">HeavyRain</span></td>
+      <td>ARI > hist_ari p95</td>
+      <td><code>1.0</code></td>
+      <td><code>NaN</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge yellow">ModerateHazard</span></td>
+      <td>HeavyRain AND sus_map > 2</td>
+      <td><code>1.0</code></td>
+      <td><code>NaN</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge red">HighHazard</span></td>
+      <td>HeavyRain AND sus_map ≥ 4</td>
+      <td><code>1.0</code></td>
+      <td><code>NaN</code></td>
+    </tr>
+  </table></div>
+
+  <div class="callout tip">
+    <span class="icon">✓</span>
+    <div>Cells with value <code>NaN</code> are not hazard areas. Using NaN instead of 0 means the layer renders as transparent in GIS tools — only flagged cells are visible without any additional styling.</div>
+  </div>
+
+  <h3>Implementation note — boolean logic</h3>
+  <p>
+    All boolean masks are kept as dask arrays through the entire classification
+    chain. <code>xr.where()</code> is applied only once per variable at the end
+    to convert to float32 with NaN fill. This avoids the
+    <code>bitwise_and NotImplemented</code> error that occurs when mixing
+    computed numpy float32 arrays with dask bool arrays.
+  </p>
+  <pre><div class="lang">python</div><code>heavy_mask    = ari_c > hist_c             <span class="cm"># dask bool</span>
+moderate_mask = heavy_mask & (susc_c > 2)  <span class="cm"># dask bool</span>
+high_mask     = heavy_mask & (susc_c >= 4) <span class="cm"># dask bool</span>
+
+<span class="cm"># Convert once — False → NaN</span>
+heavy_rain = xr.where(heavy_mask,    1.0, np.nan).astype(np.float32).compute()
+moderate   = xr.where(moderate_mask, 1.0, np.nan).astype(np.float32).compute()
+high       = xr.where(high_mask,     1.0, np.nan).astype(np.float32).compute()</code></pre>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── SCRIPT REFS ── -->
+<section id="ref_get_mswep">
+  <div class="section-tag">06 · Script Reference</div>
+  <h2>get_MSWEP.py</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>Constant</th><th>Default</th><th>Description</th></tr>
+    <tr><td><code>LOCAL_DIR</code></td><td><code>./MSWEP_NRT</code></td><td>Where files are saved</td></tr>
+    <tr><td><code>REMOTE_BASE</code></td><td><code>GoogleDrive:/MSWEP_V280/NRT/Daily</code></td><td>rclone remote path</td></tr>
+    <tr><td><code>LONLATBOX</code></td><td><code>(45,110,-5,40)</code></td><td>Clip box lon1,lon2,lat1,lat2</td></tr>
+  </table></div>
+
+  <h4>CLI usage</h4>
+  <pre><div class="lang">bash</div><code>python get_MSWEP.py 20250622            <span class="cm"># 10 days (default)</span>
+python get_MSWEP.py 20250622 --days 15  <span class="cm"># custom number of days</span>
+python get_MSWEP.py 20250622 --keep-temp <span class="cm"># keep clipped intermediates</span></code></pre>
+</section>
+
+<section id="ref_get_hres">
+  <h2>get_HRES.py</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>Constant</th><th>Default</th><th>Description</th></tr>
+    <tr><td><code>OUT_ROOT</code></td><td><code>./ECMWF_HRES</code></td><td>Output directory</td></tr>
+    <tr><td><code>LONLAT_BOX</code></td><td><code>(65,110,5,40)</code></td><td>Clip box lon1,lon2,lat1,lat2</td></tr>
+    <tr><td><code>STEPS</code></td><td><code>0..360 step 6</code></td><td>Forecast steps to fetch</td></tr>
+    <tr><td><code>DEFAULT_TIME</code></td><td><code>00z</code></td><td>Model run time</td></tr>
+    <tr><td><code>MAX_WORKERS_DEFAULT</code></td><td><code>min(32, cpu*2)</code></td><td>Parallel download threads</td></tr>
+  </table></div>
+
+  <h4>CLI usage</h4>
+  <pre><div class="lang">bash</div><code>python get_HRES.py 20250622              <span class="cm"># 00z run (default)</span>
+python get_HRES.py 20250622 --time 12z  <span class="cm"># 12z run</span>
+python get_HRES.py 20250622 --workers 8 <span class="cm"># limit threads</span></code></pre>
+</section>
+
+<section id="ref_ls_precip">
+  <h2>ls_precip.sh</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>Variable</th><th>Value</th></tr>
+    <tr><td>Input MSWEP</td><td><code>MSWEP_NRT/MSWEP_YYYYMMDD.nc</code></td></tr>
+    <tr><td>Input HRES</td><td><code>ECMWF_HRES/ECMWF_YYYYMMDD.nc</code></td></tr>
+    <tr><td>Output</td><td><code>input_data/ls_precip_YYYYMMDD.nc</code></td></tr>
+    <tr><td>Temp dir</td><td><code>mktemp -d</code> (auto-cleaned on exit)</td></tr>
+    <tr><td>Tools required</td><td><code>cdo</code>, <code>ncatted</code>, <code>ncap2</code></td></tr>
+  </table></div>
+
+  <h4>CLI usage</h4>
+  <pre><div class="lang">bash</div><code>bash ls_precip.sh 20250622</code></pre>
+</section>
+
+<section id="ref_lhasa">
+  <h2>lhasa.py</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>Constant</th><th>Default</th><th>Description</th></tr>
+    <tr><td><code>INPUT_DIR</code></td><td><code>./input_data</code></td><td>Merged precip files</td></tr>
+    <tr><td><code>OUTPUT_DIR</code></td><td><code>./output_data</code></td><td>Hazard output files</td></tr>
+    <tr><td><code>STATIC_DIR</code></td><td><code>./static_data</code></td><td>Static layer files</td></tr>
+    <tr><td><code>WEIGHTS</code></td><td>see table above</td><td>ARI day weights</td></tr>
+    <tr><td><code>CHUNK_SIZE</code></td><td>100</td><td>Dask lat/lon chunk size</td></tr>
+    <tr><td><code>PRECIP_SCRIPT</code></td><td><code>./ls_precip.sh</code></td><td>Merge script path</td></tr>
+  </table></div>
+
+  <h4>CLI usage</h4>
+  <pre><div class="lang">bash</div><code>python lhasa.py 20250622 all   <span class="cm"># days 1, 2, 3, 5</span>
+python lhasa.py 20250622 1     <span class="cm"># day 1 only</span>
+python lhasa.py 20250622 2     <span class="cm"># day 2 only</span>
+python lhasa.py 20250622 3     <span class="cm"># day 3 only</span>
+python lhasa.py 20250622 5     <span class="cm"># day 5 only</span></code></pre>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── SETUP ── -->
+<section id="setup_env">
+  <div class="section-tag">07 · Setup</div>
+  <h2>Environment Setup</h2>
+
+  <h3>System tools</h3>
+  <pre><div class="lang">bash</div><code><span class="cm"># Ubuntu / WSL2</span>
+sudo apt update && sudo apt install -y cdo nco
+
+<span class="cm"># Verify</span>
+cdo --version    <span class="cm"># need ≥ 2.0</span>
+ncatted --version
+
+<span class="cm"># If apt version is too old, use conda:</span>
+conda install -c conda-forge cdo nco</code></pre>
+
+  <h3>Python environment (conda)</h3>
+  <pre><div class="lang">bash</div><code>conda env create -f environment.yml
+conda activate lhasa
+python -c "import xarray, geopandas, rioxarray, dask; print('OK')"</code></pre>
+
+  <h3>Python environment (pip)</h3>
+  <pre><div class="lang">bash</div><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt</code></pre>
+</section>
+
+<section id="setup_rclone">
+  <h2>rclone Setup</h2>
+
+  <h3>Install</h3>
+  <pre><div class="lang">bash</div><code>sudo apt install rclone
+rclone --version</code></pre>
+
+  <h3>Configure Google Drive remote</h3>
+  <pre><div class="lang">bash</div><code>rclone config</code></pre>
+
+  <p>At the prompts:</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Prompt</th><th>Answer</th></tr>
+    <tr><td>New remote</td><td><code>n</code></td></tr>
+    <tr><td>Name</td><td><code>GoogleDrive</code> — exact, case-sensitive</td></tr>
+    <tr><td>Storage</td><td><code>drive</code></td></tr>
+    <tr><td>client_id / secret</td><td>leave blank (Enter)</td></tr>
+    <tr><td>scope</td><td><code>1</code> (full access)</td></tr>
+    <tr><td>root_folder_id</td><td>leave blank</td></tr>
+    <tr><td>advanced config</td><td><code>n</code></td></tr>
+    <tr><td>auto config</td><td><code>y</code> (opens browser) or <code>n</code> for headless</td></tr>
+    <tr><td>Team Drive</td><td><code>n</code></td></tr>
+  </table></div>
+
+  <div class="callout info">
+    <span class="icon">ℹ</span>
+    <div><strong>Headless server:</strong> choose <code>n</code> for auto config. rclone prints a URL — open it in any browser, authorize, and paste the code back into the terminal.</div>
+  </div>
+
+  <h3>Verify</h3>
+  <pre><div class="lang">bash</div><code>rclone ls GoogleDrive:/MSWEP_V280/NRT/Daily \
+  --drive-shared-with-me | head -5
+<span class="cm"># should list .nc files</span></code></pre>
+
+  <div class="callout warn">
+    <span class="icon">⚠</span>
+    <div>If the remote name in your config differs from <code>GoogleDrive</code>, edit <code>REMOTE_BASE</code> in <code>get_MSWEP.py</code> to match exactly what <code>rclone listremotes</code> shows.</div>
+  </div>
+</section>
+
+<section id="setup_static">
+  <h2>Static Files Setup</h2>
+  <pre><div class="lang">bash</div><code>mkdir -p static_data
+<span class="cm"># Copy your three files into static_data/</span>
+cp /path/to/hill.json     static_data/
+cp /path/to/hist_ari.nc   static_data/
+cp /path/to/sus_map.nc    static_data/</code></pre>
+
+  <h3>Verify</h3>
+  <pre><div class="lang">python</div><code>import xarray as xr, geopandas as gpd
+
+gpd.read_file(<span class="st">'static_data/hill.json'</span>)
+print(<span class="st">'hill.json OK'</span>)
+
+ds = xr.open_dataset(<span class="st">'static_data/hist_ari.nc'</span>)
+print(ds[<span class="st">'p95'</span>])   <span class="cm"># KeyError → wrong variable name</span>
+
+ds = xr.open_dataset(<span class="st">'static_data/sus_map.nc'</span>)
+print(ds[<span class="st">'sus_map'</span>])  <span class="cm"># KeyError → wrong variable name</span></code></pre>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── RUN ── -->
+<section id="run">
+  <div class="section-tag">08 · Running</div>
+  <h2>Running the Model</h2>
+
+  <h3>Full pipeline — all forecast days</h3>
+  <pre><div class="lang">bash</div><code>python lhasa.py 20250622 all</code></pre>
+
+  <h3>Single forecast day</h3>
+  <pre><div class="lang">bash</div><code>python lhasa.py 20250622 1    <span class="cm"># current day</span>
+python lhasa.py 20250622 2    <span class="cm"># +1 day ahead</span>
+python lhasa.py 20250622 3    <span class="cm"># +2 days ahead</span>
+python lhasa.py 20250622 5    <span class="cm"># +4 days ahead</span></code></pre>
+
+  <h3>Re-run without re-downloading</h3>
+  <p>If <code>input_data/ls_precip_YYYYMMDD.nc</code> already exists, the entire
+  download and merge stage is skipped. To force a fresh download, delete it:</p>
+  <pre><div class="lang">bash</div><code>rm input_data/ls_precip_20250622.nc
+python lhasa.py 20250622 all</code></pre>
+
+  <h3>Run precip merge only</h3>
+  <pre><div class="lang">bash</div><code>bash ls_precip.sh 20250622</code></pre>
+
+  <h3>Expected terminal output</h3>
+  <pre><div class="lang">text</div><code>  Base date : 20250622
+  Days      : [1, 2, 3, 5]
+
+  Merging precipitation for 20250622
+  ──────────────────────────────────
+=== Precip merge for 20250622 ===
+Fetching MSWEP...   Processing days |████████████████░░░░| 80% (8/10)
+Fetching HRES...    Fetching indexes |████████████████████| 100%
+...
+SUCCESS -> input_data/ls_precip_20250622.nc (14M)
+
+  Forecast day 1  ->  target 2025-06-22
+  ──────────────────────────────────────
+  Interpolating ARI to target grid ...
+  Interpolating historical ARI to target grid ...
+  Interpolating susceptibility to target grid ...
+  Classifying heavy rainfall ...
+  Classifying moderate hazard ...
+  Classifying high hazard ...
+
+  Output -> output_data/20250622/lhasa_20250622.nc
+  Variables: ARI | HeavyRain | ModerateHazard | HighHazard
+  ...</code></pre>
+</section>
+
+<!-- ── OUTPUT ── -->
+<section id="output">
+  <h2>Output Files</h2>
+
+  <h3>Location</h3>
+  <pre><div class="lang">text</div><code>output_data/20250622/
+├── lhasa_20250622.nc       ← day 1 (target = 2025-06-22)
+├── lhasa_20250622_D2.nc    ← day 2 (target = 2025-06-23)
+├── lhasa_20250622_D3.nc    ← day 3 (target = 2025-06-24)
+└── lhasa_20250622_D5.nc    ← day 5 (target = 2025-06-26)</code></pre>
+
+  <h3>Variables</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Variable</th><th>dtype</th><th>Units</th><th>Fill</th><th>Description</th></tr>
+    <tr>
+      <td><span class="badge blue">ARI</span></td>
+      <td>float32</td><td>mm</td><td>NaN (outside mask)</td>
+      <td>7-day weighted Antecedent Rainfall Index</td>
+    </tr>
+    <tr>
+      <td><span class="badge green">HeavyRain</span></td>
+      <td>float32</td><td>1</td><td>NaN</td>
+      <td>ARI exceeds historical 95th percentile</td>
+    </tr>
+    <tr>
+      <td><span class="badge yellow">ModerateHazard</span></td>
+      <td>float32</td><td>1</td><td>NaN</td>
+      <td>Heavy rain AND susceptibility &gt; 2</td>
+    </tr>
+    <tr>
+      <td><span class="badge red">HighHazard</span></td>
+      <td>float32</td><td>1</td><td>NaN</td>
+      <td>Heavy rain AND susceptibility ≥ 4</td>
+    </tr>
+  </table></div>
+
+  <h3>Global attributes</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Attribute</th><th>Example value</th></tr>
+    <tr><td><code>description</code></td><td>LHASA landslide hazard assessment</td></tr>
+    <tr><td><code>base_date</code></td><td>20250622</td></tr>
+    <tr><td><code>target_date</code></td><td>2025-06-22</td></tr>
+    <tr><td><code>forecast_day</code></td><td>1</td></tr>
+  </table></div>
+
+  <h3>Inspect with Python</h3>
+  <pre><div class="lang">python</div><code>import xarray as xr
+ds = xr.open_dataset(<span class="st">'output_data/20250622/lhasa_20250622.nc'</span>)
+print(ds)
+print(ds[<span class="st">'HighHazard'</span>].notnull().sum().item(), <span class="st">'high hazard cells'</span>)</code></pre>
+
+  <h3>View in QGIS</h3>
+  <p>
+    Drag the <code>.nc</code> file into QGIS. In the layer dialog select the
+    variable (e.g. <code>HighHazard</code>). Set the renderer to
+    <em>Singleband pseudocolor</em> with a red colour ramp. NaN cells
+    render as transparent automatically.
+  </p>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── TROUBLESHOOT ── -->
+<section id="troubleshoot">
+  <div class="section-tag">09 · Reference</div>
+  <h2>Troubleshooting</h2>
+
+  <h3>rclone: didn't find section in config file</h3>
+  <p>Remote name mismatch. Run <code>rclone listremotes</code> and update <code>REMOTE_BASE</code> in <code>get_MSWEP.py</code>.</p>
+
+  <h3>CDO: Unsupported generic coordinates</h3>
+  <p>HRES file is missing coordinate attributes. <code>ls_precip.sh</code> fixes this automatically. If running manually:</p>
+  <pre><div class="lang">bash</div><code>ncatted -O -a units,lat,o,c,"degrees_north" \
+  -a units,lon,o,c,"degrees_east" \
+  -a axis,lat,o,c,"Y" -a axis,lon,o,c,"X" \
+  input.nc output.nc</code></pre>
+
+  <h3>KeyError: p95 / sus_map</h3>
+  <p>Variable name in your static file differs. Check actual names and update <code>lhasa.py</code>:</p>
+  <pre><div class="lang">python</div><code>import xarray as xr
+print(list(xr.open_dataset(<span class="st">'static_data/hist_ari.nc'</span>).data_vars))</code></pre>
+
+  <h3>Empty 7-day window</h3>
+  <p>Merged precip file doesn't cover required dates. Check time coverage:</p>
+  <pre><div class="lang">python</div><code>import xarray as xr
+ds = xr.open_dataset(<span class="st">'input_data/ls_precip_20250622.nc'</span>)
+print(ds.time.values)</code></pre>
+
+  <h3>ECMWF: No index files / 0 records</h3>
+  <p>ECMWF Open Data retains only ~3–5 most recent forecast dates. Use a date within that window. Check what's available:</p>
+  <pre><div class="lang">bash</div><code>curl -s "https://storage.googleapis.com/ecmwf-open-data/" | grep -o '[0-9]\{8\}' | sort -u | tail -5</code></pre>
+
+  <h3>bitwise_and NotImplemented</h3>
+  <p>Old version of the script. Ensure you use the current <code>lhasa.py</code> which keeps all masks as dask bools and applies <code>xr.where()</code> only at the end.</p>
+
+  <h3>Memory errors / killed</h3>
+  <p>Reduce <code>CHUNK_SIZE</code> in <code>lhasa.py</code> from 100 to 50:</p>
+  <pre><div class="lang">python</div><code>CHUNK_SIZE = 50</code></pre>
+</section>
+
+<!-- ── DEPS ── -->
+<section id="deps">
+  <h2>Dependencies</h2>
+  <div class="tbl-wrap"><table>
+    <tr><th>Package</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td>Python</td><td>≥ 3.10</td><td>Runtime</td></tr>
+    <tr><td>numpy</td><td>≥ 1.24</td><td>Numerical arrays</td></tr>
+    <tr><td>pandas</td><td>≥ 2.0</td><td>Date handling</td></tr>
+    <tr><td>xarray</td><td>≥ 2023.6</td><td>NetCDF I/O and operations</td></tr>
+    <tr><td>dask</td><td>≥ 2023.6</td><td>Chunked array computation</td></tr>
+    <tr><td>netcdf4</td><td>≥ 1.6</td><td>NetCDF backend</td></tr>
+    <tr><td>geopandas</td><td>≥ 0.14</td><td>GeoJSON mask loading</td></tr>
+    <tr><td>rioxarray</td><td>≥ 0.15</td><td>Spatial clip operations</td></tr>
+    <tr><td>rasterio</td><td>≥ 1.3</td><td>Raster I/O backend</td></tr>
+    <tr><td>requests</td><td>≥ 2.31</td><td>ECMWF HTTPS download</td></tr>
+    <tr><td>CDO</td><td>≥ 2.0</td><td>Grid operations, merge, regrid</td></tr>
+    <tr><td>NCO</td><td>≥ 4.9</td><td>NetCDF attribute editing</td></tr>
+    <tr><td>rclone</td><td>≥ 1.60</td><td>Google Drive MSWEP download</td></tr>
+  </table></div>
+</section>
+
+</main>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const links    = document.querySelectorAll('nav a');
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -65% 0px' });
+
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

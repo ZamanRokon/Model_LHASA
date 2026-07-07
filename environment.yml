@@ -1,0 +1,28 @@
+name: lhasa
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  # Core scientific
+  - numpy
+  - pandas
+  - xarray
+  - dask
+  - netcdf4
+  - scipy
+  # Geospatial
+  - geopandas
+  - rioxarray
+  - rasterio
+  - shapely
+  - pyproj
+  - fiona
+  # Data download
+  - requests
+  # System tools (install via conda if apt version is too old)
+  - cdo
+  - nco
+  - pip:
+      - rioxarray  # ensure latest
